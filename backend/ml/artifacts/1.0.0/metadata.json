@@ -1,0 +1,23 @@
+{
+  "model": "gradient_boosting",
+  "dataset_version": "1.0.0",
+  "data_type": "synthetic",
+  "features": [
+    "study_hours",
+    "attendance",
+    "previous_marks",
+    "assignment_completion",
+    "sleep_hours",
+    "extracurricular",
+    "study_consistency"
+  ],
+  "sklearn_version": "1.10.0",
+  "trained_at": "2027-01-01T07:40:58.591264+00:00",
+  "test_metrics": {
+    "mae": 4.192,
+    "mse": 27.435,
+    "rmse": 5.238,
+    "r2": 0.696
+  },
+  "version": "1.0.0"
+}
