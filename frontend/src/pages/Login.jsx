@@ -6,6 +6,7 @@ import AuthCard, { Field, buttonClass } from "../AuthCard";
 export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   async function submit(event) {
@@ -28,7 +29,16 @@ export default function Login() {
     <AuthCard title="Welcome back" subtitle="Student Marks Predictor" error={error}>
       <form onSubmit={submit} className="space-y-4">
         <Field label="Username" name="username" autoComplete="username" />
-        <Field label="Password" name="password" type="password" autoComplete="current-password" />
+        <Field label="Password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" />
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+          <input
+            type="checkbox"
+            checked={showPassword}
+            onChange={(e) => setShowPassword(e.target.checked)}
+            className="h-4 w-4 accent-teal-700"
+          />
+          Show password
+        </label>
         <button disabled={loading} className={buttonClass}>
           {loading ? "Logging in..." : "Login"}
         </button>

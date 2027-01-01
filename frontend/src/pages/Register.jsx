@@ -6,7 +6,9 @@ import AuthCard, { Field, buttonClass } from "../AuthCard";
 export default function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const passwordType = showPassword ? "text" : "password";
 
   async function submit(event) {
     event.preventDefault();
@@ -34,8 +36,17 @@ export default function Register() {
     <AuthCard title="Create account" subtitle="Kuch second mein shuru karo" error={error}>
       <form onSubmit={submit} className="space-y-4">
         <Field label="Username" name="username" autoComplete="username" />
-        <Field label="Password (min 8)" name="password" type="password" minLength={8} autoComplete="new-password" />
-        <Field label="Confirm password" name="confirm" type="password" minLength={8} autoComplete="new-password" />
+        <Field label="Password (min 8)" name="password" type={passwordType} minLength={8} autoComplete="new-password" />
+        <Field label="Confirm password" name="confirm" type={passwordType} minLength={8} autoComplete="new-password" />
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+          <input
+            type="checkbox"
+            checked={showPassword}
+            onChange={(e) => setShowPassword(e.target.checked)}
+            className="h-4 w-4 accent-teal-700"
+          />
+          Show password
+        </label>
         <button disabled={loading} className={buttonClass}>
           {loading ? "Creating..." : "Register"}
         </button>
