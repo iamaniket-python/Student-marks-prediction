@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "seed": 42,
+  "rows": 2020,
+  "duplicate_rows": 20,
+  "missing_values": {
+    "attendance": 51,
+    "assignment_completion": 38,
+    "sleep_hours": 52
+  }
+}
