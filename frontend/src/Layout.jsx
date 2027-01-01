@@ -25,7 +25,7 @@ export default function Layout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-slate-100 text-slate-900">
       <header className="bg-slate-900 shadow-lg">
         <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3">
           <Link to="/" className="mr-4 text-lg font-bold text-white">🎓 MarksPredictor</Link>
@@ -36,11 +36,13 @@ export default function Layout() {
             Logout
           </button>
         </nav>
-        <p className="bg-teal-700 py-1 text-center text-xs text-white">Made by Aniket Shrivastava</p>
       </header>
-      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
         <Outlet />
-      </div>
+      </main>
+      <footer className="bg-teal-700 py-2 text-center text-xs text-white">
+        Made by Aniket Shrivastava
+      </footer>
     </div>
   );
 }
