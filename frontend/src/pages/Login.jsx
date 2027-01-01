@@ -16,7 +16,7 @@ export default function Login() {
     try {
       const response = await api.post("/auth/login/", data);
       sessionStorage.setItem("token", response.data.access);
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.response?.data?.detail || err.message);
     } finally {
@@ -34,8 +34,9 @@ export default function Login() {
         </button>
       </form>
       <p className="mt-5 text-center text-sm text-slate-600">
-        Naye ho? <Link to="/register" className="font-semibold text-indigo-600">Register karo</Link>
+        Naye ho? <Link to="/register" className="font-semibold text-teal-700">Register karo</Link>
       </p>
+      <p className="mt-2 text-center text-sm"><Link to="/" className="text-slate-500">← Home</Link></p>
     </AuthCard>
   );
 }

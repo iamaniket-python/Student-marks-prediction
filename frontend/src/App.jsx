@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./Layout";
 import AddStudent from "./pages/AddStudent";
 import Analytics from "./pages/Analytics";
+import Base from "./pages/Base";
 import Dashboard from "./pages/Dashboard";
 import History from "./pages/History";
 import Login from "./pages/Login";
@@ -14,10 +15,11 @@ import StudentList from "./pages/StudentList";
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Base />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route element={<Layout />}>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/students" element={<StudentList />} />
         <Route path="/students/new" element={<AddStudent />} />
         <Route path="/students/:id" element={<StudentDetails />} />

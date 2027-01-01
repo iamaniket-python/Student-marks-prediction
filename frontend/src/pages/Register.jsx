@@ -21,7 +21,7 @@ export default function Register() {
       await api.post("/auth/register/", { username, password });
       const response = await api.post("/auth/login/", { username, password });
       sessionStorage.setItem("token", response.data.access);
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       const data = err.response?.data;
       setError(data ? Object.values(data).flat().join(" ") : err.message);
@@ -41,8 +41,9 @@ export default function Register() {
         </button>
       </form>
       <p className="mt-5 text-center text-sm text-slate-600">
-        Account hai? <Link to="/login" className="font-semibold text-indigo-600">Login</Link>
+        Account hai? <Link to="/login" className="font-semibold text-teal-700">Login</Link>
       </p>
+      <p className="mt-2 text-center text-sm"><Link to="/" className="text-slate-500">← Home</Link></p>
     </AuthCard>
   );
 }

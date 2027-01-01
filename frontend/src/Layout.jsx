@@ -1,7 +1,7 @@
-import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
+import { Link, Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
 
 const LINKS = [
-  ["/", "Dashboard"],
+  ["/dashboard", "Dashboard"],
   ["/students", "Students"],
   ["/students/new", "Add Student"],
   ["/predict", "Predict"],
@@ -10,22 +10,37 @@ const LINKS = [
   ["/profile", "Profile"],
 ];
 
+const linkClass = ({ isActive }) =>
+  `rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+    isActive ? "bg-teal-500 text-white" : "text-slate-300 hover:bg-slate-700 hover:text-white"
+  }`;
+
 export default function Layout() {
   const navigate = useNavigate();
   if (!sessionStorage.getItem("token")) return <Navigate to="/login" replace />;
 
   function logout() {
     sessionStorage.removeItem("token");
-    navigate("/login");
+    navigate("/");
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-4">
-      <nav className="flex flex-wrap gap-4 border-b pb-3 mb-4">
-        {LINKS.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
-        <button onClick={logout} className="ml-auto text-red-600">Logout</button>
-      </nav>
-      <Outlet />
+    <div className="min-h-screen bg-slate-100 text-slate-900">
+      <header className="bg-slate-900 shadow-lg">
+        <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3">
+          <Link to="/" className="mr-4 text-lg font-bold text-white">🎓 MarksPredictor</Link>
+          {LINKS.map(([to, label]) => (
+            <NavLink key={to} to={to} end className={linkClass}>{label}</NavLink>
+          ))}
+          <button onClick={logout} className="ml-auto rounded-lg border border-slate-600 px-3 py-1.5 text-sm text-red-300 hover:bg-red-600 hover:text-white">
+            Logout
+          </button>
+        </nav>
+        <p className="bg-teal-700 py-1 text-center text-xs text-white">Made by Aniket Shrivastava</p>
+      </header>
+      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+        <Outlet />
+      </div>
     </div>
   );
 }
