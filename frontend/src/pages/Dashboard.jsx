@@ -44,7 +44,7 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <section className="rounded-xl bg-white p-5 shadow">
+      {/* <section className="rounded-xl bg-white p-5 shadow">
         <h2 className="mb-4 font-bold">Performance distribution</h2>
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={stats.distribution}>
@@ -55,7 +55,7 @@ export default function Dashboard() {
             <Bar dataKey="count" fill="#0d9488" radius={[8, 8, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
-      </section>
+      </section> */}
     </main>
   );
 }
